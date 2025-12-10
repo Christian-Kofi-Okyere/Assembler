@@ -1,0 +1,14 @@
+# assembly program for recursive sum from 1 to N
+MOVEI 0 RA # will hold the sum
+MOVEI 10 RB # will hold N = 10
+MOVEI 1 RC # will be used to decrement N
+CALL sum # goes to function
+HALT # end program
+sum:
+ADD RA RB RA # adding the current value of RB to RA and storing to RA
+OPORT RA # displays the current sum in RA to the output port
+SUB RB RC RB # decrement the current value of N by 1
+BRAZ end # check base case, if N is 0, return else call the function again
+CALL sum
+end:
+RETURN

@@ -1,0 +1,16 @@
+# assembly program for generating first 10 fibonacci numbers
+MOVEI 0 RA # first fibonacci value
+MOVEI 1 RB # second fibonacci value
+OPORT RA # store the first value onto the output port
+OPORT RB # store the second value onto the output port
+MOVEI 4 RC # will be our counter
+start:
+BRAZ end # if our counter is 0, we end the program
+ADD RA RB RA # add the previous two values into RA
+OPORT RA # push the third, fifth, seventh, ninth value onto the output port
+ADD RB RA RB # add the previous two values into RB
+OPORT RB # push the fourth, sixth, eight, tenth value onto the output port
+ADD RC ONES RC # decrement our counter by 1
+BRA start # go the begin of the loop
+end:
+HALT
